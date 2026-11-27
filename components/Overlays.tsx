@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { byId, catOf, CONFIG, hintText, orderText, priceText } from "@/lib/data";
 import { useStore } from "./Store";
-import { HeartButton } from "./Shop";
 
 const spring = { type: "spring", stiffness: 300, damping: 34 } as const;
 
@@ -165,7 +164,9 @@ function ProductModal() {
                 <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="flex flex-col gap-4">
                   <span className="text-xs font-bold uppercase tracking-[0.18em] text-gold">{catOf(p.cat).name}</span>
                   <h3 id="mtitle" className="m-0 font-serif text-[clamp(28px,3vw,40px)] font-normal leading-[1.05] tracking-tight">{p.name}</h3>
-                  <blockquote className="m-0 rounded-r-xl border-l-[3px] border-cherry bg-wall px-4 py-3.5 font-serif text-lg italic leading-snug">&ldquo;{p.quote}&rdquo;</blockquote>
+                  {p.quote && (
+                    <blockquote className="m-0 rounded-r-xl border-l-[3px] border-cherry bg-wall px-4 py-3.5 font-serif text-lg italic leading-snug">&ldquo;{p.quote}&rdquo;</blockquote>
+                  )}
                   <div className={`text-lg ${p.price == null ? "font-semibold text-gold" : "font-bold"}`}>{priceText(p)}</div>
                   <div className="flex flex-wrap gap-1.5">
                     {p.tags.map((t) => <span key={t} className="rounded-full border border-ink/15 px-2.5 py-1 text-xs">{t}</span>)}
@@ -178,7 +179,6 @@ function ProductModal() {
                   <a href={p.reel} target="_blank" rel="noopener" className="rounded-full border border-ink px-5 py-3 font-semibold transition hover:-translate-y-0.5">
                     Watch the reel ↗
                   </a>
-                  <HeartButton id={p.id} className="ml-auto hidden sm:grid" />
                 </div>
               </div>
             </motion.div>

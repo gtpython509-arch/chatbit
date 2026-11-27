@@ -89,7 +89,7 @@ function Card({ p, i, showBadge }: { p: Product; i: number; showBadge: boolean }
         <HeartButton id={p.id} className="absolute bottom-2.5 right-2.5" />
       </div>
       <h3 className="mb-1 mt-3 font-serif text-base font-[450] leading-tight tracking-tight sm:text-lg">{p.name}</h3>
-      <q className="line-clamp-2 font-serif text-[13px] italic leading-snug text-muted sm:text-sm">{p.quote}</q>
+      {p.quote && <q className="line-clamp-2 font-serif text-[13px] italic leading-snug text-muted sm:text-sm">{p.quote}</q>}
       <div className="mt-2 flex items-center justify-between text-[13px]">
         <span className={p.price == null ? "font-semibold text-gold" : "font-bold"}>{priceText(p)}</span>
         <button onClick={() => setOpenProduct(p.id)} className="font-semibold underline underline-offset-[3px]">Details</button>
