@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b1511;
+  --color-curtain: #211a16;
+  --color-curtain-2: #2c231e;
+  --color-wall: #efe2c9;
+  --color-paper: #f8f1e3;
+  --color-sun: #f5d391;
+  --color-gold: #a8792f;
+  --color-cherry: #7f1a22;
+  --color-cherry-2: #a3242e;
+  --color-muted: #6f6154;
+  --color-whatsapp: #dcf8c6;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), serif;
+}
+
+html {
+  background: var(--color-paper);
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cherry-2);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.ur {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  line-height: 2;
+}
+
+.blinds {
+  background: repeating-linear-gradient(118deg, transparent 0 46px, rgb(245 211 145 / 0.4) 46px 70px, transparent 70px 112px);
+  mask: linear-gradient(200deg, #000 10%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.curtain {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 38px, rgb(0 0 0 / 0.22) 38px 52px, transparent 52px 80px),
+    radial-gradient(120% 90% at 85% 10%, #3a2c22 0%, var(--color-curtain) 60%);
+}
+.wall-stripes {
+  background: repeating-linear-gradient(118deg, transparent 0 90px, rgb(168 121 47 / 0.1) 90px 130px, transparent 130px 220px);
+}
+@keyframes drift {
+  from { transform: translateX(-4%); }
+  to { transform: translateX(4%); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee var(--dur, 50s) linear infinite;
+}
+.marquee.reverse {
+  animation-direction: reverse;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
